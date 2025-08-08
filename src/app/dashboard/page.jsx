@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 // Fetch content from dashboard page
 async function getDashboardContent() {
@@ -79,7 +80,6 @@ export default async function Page() {
           <h1 className="hero-title text-4xl font-bold text-white">
             Economic Dashboards
           </h1>
-          {/* WP Page Content */}
           {content && (
             <div
               className="prose lg:prose-lg prose-invert mt-4 max-w-3xl text-white"
@@ -108,51 +108,4 @@ export default async function Page() {
                       {card.dashboardCardDescription}
                     </p>
                     {card.dashboardCardLink && (
-                      <div className="mt-5">
-                        <Link
-                          href={card.dashboardCardLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-link flex items-center gap-2"
-                        >
-                          Learn more
-                          <svg
-                            className="btn-arrow-icon"
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="15"
-                            height="16"
-                            viewBox="0 0 15 16"
-                            fill="none"
-                          >
-                            <path
-                              d="M12.6068 8.697H1.40378C1.20961 8.697 1.04411 8.62942 0.907276 8.49425C0.770443 8.35892 0.702026 8.19417 0.702026 8C0.702026 7.80583 0.770443 7.64033 0.907276 7.5035C1.04411 7.3665 1.20961 7.298 1.40378 7.298H12.6068L7.49803 2.1895C7.35769 2.049 7.28719 1.885 7.28653 1.6975C7.28586 1.51 7.35894 1.34292 7.50578 1.19625C7.64944 1.05458 7.81419 0.983249 8.00003 0.982249C8.18586 0.981249 8.35219 1.05258 8.49903 1.19625L14.698 7.39525C14.7834 7.48375 14.8473 7.57783 14.8898 7.6775C14.9324 7.77717 14.9538 7.88467 14.9538 8C14.9538 8.11533 14.9324 8.22283 14.8898 8.3225C14.8473 8.42217 14.7834 8.51467 14.698 8.6L8.49903 14.799C8.36053 14.9375 8.19628 15.0083 8.00628 15.0115C7.81628 15.0147 7.64944 14.9438 7.50578 14.799C7.35894 14.6555 7.28553 14.4903 7.28553 14.3033C7.28553 14.1164 7.35894 13.9497 7.50578 13.803L12.6068 8.697Z"
-                              fill="currentColor"
-                            />
-                          </svg>
-                        </a>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Right: Image */}
-                  <div>
-                    {card.dashboardImage?.node?.sourceUrl && (
-                      <img
-                        src={card.dashboardImage.node.sourceUrl}
-                        alt={card.dashboardCardTitle || "Dashboard Image"}
-                        className="w-full h-full object-cover"
-                        width="511"
-                        height="503"
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-    </main>
-  );
-}
+                      <div className="mt-
