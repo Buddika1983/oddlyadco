@@ -176,7 +176,7 @@ export default function Footer() {
         <div className="pl-3 mt-3 mb-11 md:my-0">
           <div className="flex justify-center md:justify-start gap-x-12">
             {/* Icons */}
-            <a href="#" className="footer-social-link">
+            <Link href="#" className="footer-social-link">
               <span className="sr-only">Facebook</span>
               <svg
                 className="size-5"
@@ -197,7 +197,7 @@ export default function Footer() {
                 </g>
               </svg>
             </a>
-            <a href="#" className="footer-social-link">
+            <Link href="#" className="footer-social-link">
               <span className="sr-only">X</span>
               <svg
                 className="size-5"
@@ -215,7 +215,7 @@ export default function Footer() {
                 </g>
               </svg>
             </a>
-            <a href="#" className="footer-social-link">
+            <Link href="#" className="footer-social-link">
               <span className="sr-only">YouTube</span>
               <svg
                 className="size-5"
@@ -242,7 +242,7 @@ export default function Footer() {
                 </g>
               </svg>
             </a>
-            <a href="#" className="footer-social-link">
+            <Link href="#" className="footer-social-link">
               <span className="sr-only">Linked In</span>
               <svg
                 className="size-5"
@@ -277,7 +277,7 @@ export default function Footer() {
                 </g>
               </svg>
             </a>
-            <a href="#" className="footer-social-link">
+            <Link href="#" className="footer-social-link">
               <span className="sr-only">Instagram</span>
               <svg
                 className="size-5"
@@ -316,12 +316,12 @@ export default function Footer() {
         <div className="pr-3">
           <ul className="grid md:flex gap-3.5 md:gap-12 text-center md:text-start">
             <li>
-              <a href="#" className="text-slate-50/60 hover:underline">
+              <Link href="#" className="text-slate-50/60 hover:underline">
                 Privacy Policy
               </a>
             </li>
             <li>
-              <a href="#" className="text-slate-50/60 hover:underline">
+              <Link href="#" className="text-slate-50/60 hover:underline">
                 Terms & Conditions
               </a>
             </li>
@@ -331,7 +331,7 @@ export default function Footer() {
 
       <div className="mt-6 flex flex-col md:flex-row justify-between items-center text-slate-50/60 text-xs px-3">
         <p>&copy; 2025 Advocata, Inc. All rights reserved.</p>
-        <p className="mt-3.5 md:mt-0">Site built by <a href="https://oddly.lk/" target="_blank" rel="noopener noreferrer">ODDLY</a> </p>
+        <p className="mt-3.5 md:mt-0">Site built by <Link href="https://oddly.lk/" target="_blank" rel="noopener noreferrer">ODDLY</a> </p>
       </div>
     </footer>
   );

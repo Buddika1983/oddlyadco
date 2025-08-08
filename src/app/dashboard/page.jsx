@@ -109,7 +109,7 @@ export default async function Page() {
                     </p>
                     {card.dashboardCardLink && (
                       <div className="mt-5">
-                        <a
+                        <Link
                           href={card.dashboardCardLink}
                           target="_blank"
                           rel="noopener noreferrer"
