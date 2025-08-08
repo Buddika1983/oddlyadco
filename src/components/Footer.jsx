@@ -50,50 +50,6 @@ export default function Footer() {
         {topLevelItems.map((parent) => {
           const children = getChildren(parent.id);
 
-          if (
-            parent.label.toLowerCase() === "dashboards" &&
-            children.length > 0
-          ) {
-            const halfway = Math.ceil(children.length / 2);
-            const col1 = children.slice(0, halfway);
-            const col2 = children.slice(halfway);
-
-            return (
-              <div key={parent.id}>
-                <h4 className="font-semibold text-base mb-4 relative">
-                  <span className="border-t-2 border-[#DF4879] absolute top-0 left-0 w-6"></span>
-                  <span className="pl-8">{parent.label}</span>
-                </h4>
-                <div className="grid grid-cols-2 gap-4">
-                  <ul className="space-y-2">
-                    {col1.map((child) => (
-                      <li key={child.id}>
-                        <Link
-                          href={child.url}
-                          className="text-gray-400 hover:text-white"
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <ul className="space-y-2">
-                    {col2.map((child) => (
-                      <li key={child.id}>
-                        <Link
-                          href={child.url}
-                          className="text-gray-400 hover:text-white"
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            );
-          }
-
           return (
             <div key={parent.id}>
               <h4 className="font-semibold text-base mb-4 relative">
@@ -115,7 +71,52 @@ export default function Footer() {
             </div>
           );
         })}
+      </div>
 
-        {/* Newsletter */}
-        <div className="border border-gray-600 p-6 rounded">
-          <d
+      <div className="mt-16 border-t border-white pt-11 sm:mt-20 md:mt-24 md:flex md:items-center md:justify-between">
+        <div className="pl-3 mt-3 mb-11 md:my-0">
+          <div className="flex justify-center md:justify-start gap-x-12">
+            {["Facebook", "X", "YouTube", "Linked In", "Instagram"].map(
+              (label, i) => (
+                <Link key={i} href="#" className="footer-social-link">
+                  <span className="sr-only">{label}</span>
+                  <svg className="size-5">
+                    <title>{label}</title>
+                  </svg>
+                </Link>
+              )
+            )}
+          </div>
+        </div>
+        <div className="pr-3">
+          <ul className="grid md:flex gap-3.5 md:gap-12 text-center md:text-start">
+            <li>
+              <Link href="#" className="text-slate-50/60 hover:underline">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="#" className="text-slate-50/60 hover:underline">
+                Terms & Conditions
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-col md:flex-row justify-between items-center text-slate-50/60 text-xs px-3">
+        <p>&copy; 2025 Advocata, Inc. All rights reserved.</p>
+        <p className="mt-3.5 md:mt-0">
+          Site built by{" "}
+          <Link
+            href="https://oddly.lk/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ODDLY
+          </Link>
+        </p>
+      </div>
+    </footer>
+  );
+}
