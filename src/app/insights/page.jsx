@@ -90,26 +90,40 @@ export default function InsightsPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 4;
 
+  // ✅ Helper to update category+page in URL
+  function updateUrl(category, page) {
+    history.pushState(null, "", `/insights/${category}&page=${page}`);
+  }
+
+  // ✅ Helper to read category+page from URL
+  function getUrlParams() {
+    const hash = window.location.hash.replace("#", "");
+    const params = new URLSearchParams(hash);
+    return {
+      category: params.get("category") || "all",
+      page: parseInt(params.get("page") || "1", 10),
+    };
+  }
+
   useEffect(() => {
     fetchCategories().then(setCategories);
 
-    let hash = window.location.hash.replace("#", "") || "all";
-    history.replaceState(null, "", `/insights/#${hash}`);
-    setActiveCategory(hash);
+    const { category, page } = getUrlParams();
+    setActiveCategory(category);
+    setCurrentPage(page);
 
-    fetchInsightsByCategory(hash).then((data) => {
+    fetchInsightsByCategory(category).then((data) => {
       setInsights(data);
-      setCurrentPage(1);
       setLoading(false);
     });
 
     const onHashChange = () => {
-      const newHash = window.location.hash.replace("#", "") || "all";
-      setActiveCategory(newHash);
+      const { category, page } = getUrlParams();
+      setActiveCategory(category);
+      setCurrentPage(page);
       setLoading(true);
-      fetchInsightsByCategory(newHash).then((data) => {
+      fetchInsightsByCategory(category).then((data) => {
         setInsights(data);
-        setCurrentPage(1);
         setLoading(false);
       });
     };
@@ -120,12 +134,12 @@ export default function InsightsPage() {
 
   const handleCategoryChange = (slug) => {
     if (slug !== activeCategory) {
-      history.pushState(null, "", `/insights/#${slug}`);
       setActiveCategory(slug);
       setLoading(true);
       fetchInsightsByCategory(slug).then((data) => {
         setInsights(data);
         setCurrentPage(1);
+        updateUrl(slug, 1); // ✅ Keep page in URL
         setLoading(false);
       });
     }
@@ -137,14 +151,6 @@ export default function InsightsPage() {
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
-
-  const handlePrev = () => {
-    if (currentPage > 1) setCurrentPage(currentPage - 1);
-  };
-
-  const handleNext = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
-  };
 
   return (
     <main className="bg-gray-100 min-h-screen py-12">
@@ -174,8 +180,8 @@ export default function InsightsPage() {
           <button
             onClick={() => handleCategoryChange("all")}
             className={`px-4 py-2 rounded-full border ${activeCategory === "all"
-                ? "bg-black text-white"
-                : "bg-white text-black"
+              ? "bg-black text-white"
+              : "bg-white text-black"
               }`}
           >
             All
@@ -187,8 +193,8 @@ export default function InsightsPage() {
                 key={cat.slug}
                 onClick={() => handleCategoryChange(cat.slug)}
                 className={`px-4 py-2 rounded-full border ${activeCategory === cat.slug
-                    ? "bg-black text-white"
-                    : "bg-white text-black"
+                  ? "bg-black text-white"
+                  : "bg-white text-black"
                   }`}
               >
                 {cat.name}
@@ -223,37 +229,50 @@ export default function InsightsPage() {
             {/* Pagination Controls */}
             <div className="flex justify-center mt-10 space-x-2">
               <button
-                onClick={handlePrev}
+                onClick={() => {
+                  if (currentPage > 1) {
+                    const newPage = currentPage - 1;
+                    setCurrentPage(newPage);
+                    updateUrl(activeCategory, newPage); // ✅ keep category
+                  }
+                }}
                 disabled={currentPage === 1}
                 className={`px-4 py-2 border rounded ${currentPage === 1
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-white text-black"
+                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                  : "bg-white text-black"
                   }`}
               >
                 Prev
               </button>
 
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                (num) => (
-                  <button
-                    key={num}
-                    onClick={() => setCurrentPage(num)}
-                    className={`px-4 py-2 border rounded ${currentPage === num
-                        ? "bg-black text-white"
-                        : "bg-white text-black"
-                      }`}
-                  >
-                    {num}
-                  </button>
-                )
-              )}
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+                <button
+                  key={num}
+                  onClick={() => {
+                    setCurrentPage(num);
+                    updateUrl(activeCategory, num); // ✅ keep category
+                  }}
+                  className={`px-4 py-2 border rounded ${currentPage === num
+                    ? "bg-black text-white"
+                    : "bg-white text-black"
+                    }`}
+                >
+                  {num}
+                </button>
+              ))}
 
               <button
-                onClick={handleNext}
+                onClick={() => {
+                  if (currentPage < totalPages) {
+                    const newPage = currentPage + 1;
+                    setCurrentPage(newPage);
+                    updateUrl(activeCategory, newPage); // ✅ keep category
+                  }
+                }}
                 disabled={currentPage === totalPages}
                 className={`px-4 py-2 border rounded ${currentPage === totalPages
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-white text-black"
+                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                  : "bg-white text-black"
                   }`}
               >
                 Next

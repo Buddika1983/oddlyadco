@@ -11,6 +11,7 @@
   "dependencies": {
     "@apollo/client": "^3.13.8",
     "@faustwp/core": "^3.2.3",
+    "@tailwindcss/line-clamp": "^0.4.4",
     "algoliasearch": "^5.35.0",
     "cross-fetch": "^4.1.0",
     "dayjs": "^1.11.13",
@@ -37,10 +38,5 @@
     "eslint-config-next": "15.4.2",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.11"
-  },
-  "overrides": {
-    "hogan.js": {
-      "mkdirp": "^1.0.0"
-    }
   }
 }

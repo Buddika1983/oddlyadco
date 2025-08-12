@@ -1,3 +1,4 @@
+@import "tailwindcss";
 /* ===========================================================================
   *                                                                           *
   *                       -----  COMPONENTS  -----                            *
@@ -1126,7 +1127,14 @@ button {
             }
 
             .hero-title {
-                @apply mb-5 md:mb-0 text-slate-50 text-3xl md:text-4xl xl:text-5xl leading-snug font-family-playfair font-normal max-w-5 xl:max-w-sm;
+                margin-bottom: 1.25rem;
+                color: #f8fafc;
+                font-size: 1.875rem;
+                line-height: 1.25;
+                font-family: 'Playfair Display', serif;
+                font-weight: 400;
+                max-width: 20rem;
+                /* Responsive styles for md and xl screens should be handled in a media query or with utility classes if using Tailwind */
             }
 
             .hero-paragraph {

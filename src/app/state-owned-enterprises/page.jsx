@@ -2,26 +2,22 @@
 
 import React, { useEffect, useState } from "react";
 import CsvTable from "@/src/components/CsvTable";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
-// Tab labels
 const tabs = [
-  "All Dashboards",
-  "Macro Economy",
-  "Government Fiscal Operations",
-  "Transparency in government institutions",
-  "State Owned Enterprises",
+  { label: "All Dashboards", slug: "dashboards" },
+  { label: "Macro Economy", slug: "macro-economy" },
+  { label: "Government Fiscal Operations", slug: "government-fiscal-operations" },
+  { label: "Transparency in government institutions", slug: "transparency-in-government-institutions" },
+  { label: "State Owned Enterprises", slug: "state-owned-enterprises" },
 ];
 
-// Fetch available SOE years
 async function fetchSOEYears() {
-  const res = await fetch(
-    "https://bpheadlessb418.wpenginepowered.com/graphql",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        query: `
+  const res = await fetch("https://bpheadlessb418.wpenginepowered.com/graphql", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: `
         query GetSOEYears {
           soeYears(first: 100) {
             nodes {
@@ -31,22 +27,18 @@ async function fetchSOEYears() {
           }
         }
       `,
-      }),
-    }
-  );
+    }),
+  });
   const json = await res.json();
   return json?.data?.soeYears?.nodes || [];
 }
 
-// Fetch SOE posts with CSV URLs and years
 async function fetchSOEPosts() {
-  const res = await fetch(
-    "https://bpheadlessb418.wpenginepowered.com/graphql",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        query: `
+  const res = await fetch("https://bpheadlessb418.wpenginepowered.com/graphql", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: `
         query GetSOEPosts {
           stateOwnedEnterprises(first: 100) {
             nodes {
@@ -69,9 +61,8 @@ async function fetchSOEPosts() {
           }
         }
       `,
-      }),
-    }
-  );
+    }),
+  });
 
   const json = await res.json();
   return (
@@ -85,38 +76,41 @@ async function fetchSOEPosts() {
 }
 
 export default function DashboardInnerPage() {
-  const [activeTab, setActiveTab] = useState("State Owned Enterprises");
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const [activeTab, setActiveTab] = useState(tabs[0].label);
   const [yearOptions, setYearOptions] = useState([]);
   const [selectedYear, setSelectedYear] = useState("");
   const [soePosts, setSoePosts] = useState([]);
   const [currentCsvUrl, setCurrentCsvUrl] = useState(null);
   const [currentPostTitle, setCurrentPostTitle] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
-  const router = useRouter();
 
-  // Load years and posts on mount
   useEffect(() => {
     async function load() {
       const years = await fetchSOEYears();
       const sortedYears = years.sort((a, b) => Number(b.name) - Number(a.name));
       setYearOptions(sortedYears);
 
-      // Default year from URL hash or first year
-      const urlHash = window.location.hash?.replace("#", "");
-      const defaultYear =
-        sortedYears.find((y) => y.slug === urlHash)?.slug ||
-        sortedYears[0]?.slug;
+      const currentSlug = pathname.split("/").pop();
+      const matchedTab = tabs.find((t) => t.slug === currentSlug);
 
-      setSelectedYear(defaultYear);
-      if (defaultYear) router.push(`#${defaultYear}`);
+      if (matchedTab) {
+        setActiveTab(matchedTab.label);
+      }
+
+      if (matchedTab?.label === "State Owned Enterprises") {
+        const defaultYear = sortedYears[0]?.slug;
+        if (defaultYear) setSelectedYear(defaultYear);
+      }
 
       const posts = await fetchSOEPosts();
       setSoePosts(posts);
     }
     load();
-  }, []);
+  }, [pathname]);
 
-  // Update CSV table when selected year or posts change
   useEffect(() => {
     if (!selectedYear || soePosts.length === 0) return;
 
@@ -131,24 +125,22 @@ export default function DashboardInnerPage() {
       setCurrentCsvUrl(null);
       setCurrentPostTitle("");
     }
-
-    // Update URL fragment without page reload
-    if (typeof window !== "undefined") {
-      window.history.replaceState(null, "", `#${selectedYear}`);
-    }
   }, [selectedYear, soePosts]);
 
-  // Filter year dropdown options based on search input
   const filteredYears = yearOptions.filter((year) =>
     year.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // If filtered list no longer includes the selectedYear, update selectedYear to first filtered option or empty
   useEffect(() => {
     if (!filteredYears.find((y) => y.slug === selectedYear)) {
       setSelectedYear(filteredYears[0]?.slug || "");
     }
   }, [filteredYears, selectedYear]);
+
+  const handleTabClick = (tab) => {
+    setActiveTab(tab.label);
+    router.push(`/${tab.slug}`);
+  };
 
   return (
     <main className="bg-white">
@@ -163,21 +155,20 @@ export default function DashboardInnerPage() {
         <div className="mx-auto max-w-7xl px-5 py-4 flex gap-5 overflow-auto">
           {tabs.map((tab) => (
             <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-4 py-2 rounded font-medium ${
-                activeTab === tab
-                  ? "bg-black text-white"
-                  : "bg-slate-100 hover:bg-slate-200"
-              }`}
+              key={tab.slug}
+              onClick={() => handleTabClick(tab)}
+              className={`px-4 py-2 rounded font-medium ${activeTab === tab.label
+                ? "bg-black text-white"
+                : "bg-slate-100 hover:bg-slate-200"
+                }`}
             >
-              {tab}
+              {tab.label}
             </button>
           ))}
         </div>
       </div>
 
-      {/* State Owned Enterprises Tab Content */}
+      {/* State Owned Enterprises */}
       {activeTab === "State Owned Enterprises" && (
         <div className="bg-white py-10">
           <div className="mx-auto max-w-7xl px-5 md:px-11">
@@ -186,7 +177,6 @@ export default function DashboardInnerPage() {
                 State Owned Enterprises
               </h2>
               <div className="flex items-center gap-3 w-full max-w-sm">
-                {/* Search input */}
                 <input
                   type="text"
                   placeholder="Search year..."
@@ -194,7 +184,6 @@ export default function DashboardInnerPage() {
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="border rounded px-3 py-2 text-sm flex-grow"
                 />
-                {/* Year dropdown */}
                 <select
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(e.target.value)}
@@ -213,7 +202,6 @@ export default function DashboardInnerPage() {
               </div>
             </div>
 
-            {/* CSV Table */}
             {currentCsvUrl ? (
               <>
                 <h3 className="text-lg font-medium mb-4">

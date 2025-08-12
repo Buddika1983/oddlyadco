@@ -1,8 +1,9 @@
 import "../styles/globals.css";
+import "../styles/components.css";
 import { Inter } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import { Manrope } from "next/font/google";
-import Script from "next/script"; // Correctly import next/script
+import Script from "next/script";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 

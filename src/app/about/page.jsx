@@ -1,4 +1,6 @@
-import React from "react";
+'use client';
+
+import React, { useState, useEffect } from "react";
 
 async function getAboutPageData() {
   const res = await fetch(
@@ -12,27 +14,27 @@ async function getAboutPageData() {
       body: JSON.stringify({
         query: `
           query GetAboutPage {
-  page(id: "about", idType: URI) {
-    aboutIntroSection {
-      aboutIntroTitle
-      aboutIntroDescription
-    }
-    aboutUsBannerImage {
-      aboutUsHeroBackgroundImage {
-        node {
-          sourceUrl
-          altText
-        }
-      }
-    }
-    faqSection {
-      faqSection{
-        faqItemTitle
-        faqItemDescription
-      }
-    }
-  }
-}
+            page(id: "about", idType: URI) {
+              aboutIntroSection {
+                aboutIntroTitle
+                aboutIntroDescription
+              }
+              aboutUsBannerImage {
+                aboutUsHeroBackgroundImage {
+                  node {
+                    sourceUrl
+                    altText
+                  }
+                }
+              }
+              faqSection {
+                faqSection {
+                  faqItemTitle
+                  faqItemDescription
+                }
+              }
+            }
+          }
         `,
       }),
     }
@@ -42,13 +44,18 @@ async function getAboutPageData() {
   return json?.data?.page;
 }
 
-export default async function Page() {
-  const data = await getAboutPageData();
+export default function PageWrapper() {
+  const [data, setData] = useState(null);
+  const [openIndex, setOpenIndex] = useState(null);
+
+  useEffect(() => {
+    getAboutPageData().then(setData);
+  }, []);
 
   if (!data) {
     return (
       <main className="min-h-screen flex items-center justify-center text-black text-3xl bg-white">
-        About Page Content Not Found
+        Loading About Page...
       </main>
     );
   }
@@ -59,6 +66,10 @@ export default async function Page() {
   const imageUrl = bannerImage?.sourceUrl;
   const imageAlt = bannerImage?.altText || aboutIntroTitle || "About Banner";
   const faqItems = faqSection?.faqSection || [];
+
+  const toggleAccordion = (index) => {
+    setOpenIndex(index === openIndex ? null : index);
+  };
 
   return (
     <div className="bg-gray-100 overflow-x-hidden">
@@ -122,23 +133,27 @@ export default async function Page() {
                   key={idx}
                   className="accordion bg-white/10 rounded-lg p-4 text-white"
                 >
-                  <details className="group">
-                    <summary className="flex items-center justify-between cursor-pointer text-lg font-medium">
-                      {item.faqItemTitle || "Untitled"}
-                      <svg
-                        className="ml-2 h-5 w-5 transition-transform duration-200 group-open:rotate-180"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M5 9l7 7 7-7" />
-                      </svg>
-                    </summary>
-                    <p className="mt-4 text-sm leading-6 text-white/90">
+                  <button
+                    onClick={() => toggleAccordion(idx)}
+                    className="w-full flex items-center justify-between cursor-pointer text-left text-lg font-medium focus:outline-none"
+                  >
+                    <span>{item.faqItemTitle || "Untitled"}</span>
+                    <svg
+                      className={`ml-2 h-5 w-5 transition-transform duration-200 ${openIndex === idx ? "rotate-180" : ""
+                        }`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M5 9l7 7 7-7" />
+                    </svg>
+                  </button>
+                  {openIndex === idx && (
+                    <div className="mt-4 text-sm leading-6 text-white/90">
                       {item.faqItemDescription || "No description provided."}
-                    </p>
-                  </details>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
