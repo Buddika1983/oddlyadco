@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import Image from "next/image";
 
 export default function Header() {
     const [menuItems, setMenuItems] = useState([]);
@@ -69,7 +70,8 @@ export default function Header() {
                 {/* Logo */}
                 <div className="shrink-0">
                     <Link href="/" className="text-xl font-semibold font-family-playfair text-slate-900">
-                        <img src="/images/brand-logo.png" alt="Advocata Logo" className="inline-block h-8 w-auto mr-2 align-middle" />
+                        <Image src="/images/brand-logo.png" alt="Advocata Logo" width={300}
+                            height={100} className="inline-block mr-2 h-auto w-48 align-middle" />
                     </Link>
                 </div>
 

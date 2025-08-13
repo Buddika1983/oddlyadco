@@ -1,5 +1,7 @@
 "use client";
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function Cards() {
     return (
@@ -14,7 +16,7 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards <br /> Card-type - 1</h3>
 
                         {/* <!-- Card 1 --> */}
-                        <a href="#">
+                        <Link href="#">
                             <div className="card card-type-1">
                                 <div className="card-body">
                                     <div className="flex-1">
@@ -33,10 +35,10 @@ export default function Cards() {
                                     </div>
                                 </div>
                                 <div className="flex-shrink-0">
-                                    <img className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-1.jpg" width="300" height="200" alt="card-type-1 img" loading="lazy" />
+                                    <Image className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-1.jpg" width="300" height="200" alt="card-type-1 img" loading="lazy" />
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -45,7 +47,7 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards <br /> Card-type - 2</h3>
 
                         {/* <!-- Card 2 --> */}
-                        <a href="#">
+                        <Link href="#">
                             <div className="card card-type-2">
                                 <div className="card-body">
                                     <div className="flex-1">
@@ -64,10 +66,10 @@ export default function Cards() {
                                     </div>
                                 </div>
                                 <div className="flex-shrink-0">
-                                    <img className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-2.png" width="300" height="200" alt="card-type-2 img" loading="lazy" />
+                                    <Image className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-2.png" width="300" height="200" alt="card-type-2 img" loading="lazy" />
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -76,7 +78,7 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards <br /> Card-type - 3</h3>
 
                         {/* <!-- Card 3 --> */}
-                        <a href="#">
+                        <Link href="#">
                             <div className="card card-type-1 card-type-3">
                                 <div className="card-body">
                                     <div className="flex-1">
@@ -95,10 +97,10 @@ export default function Cards() {
                                     </div>
                                 </div>
                                 <div className="flex-shrink-0">
-                                    <img className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-3.png" width="300" height="200" alt="card-type-3 img" loading="lazy" />
+                                    <Image className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-3.png" width="300" height="200" alt="card-type-3 img" loading="lazy" />
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -107,7 +109,7 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards <br /> Card-type - 4</h3>
 
                         {/* <!-- Card 4 --> */}
-                        <a href="#">
+                        <Link href="#">
                             <div className="card card-type-1">
                                 <div className="card-body">
                                     <div className="flex-1">
@@ -126,10 +128,10 @@ export default function Cards() {
                                     </div>
                                 </div>
                                 <div className="flex-shrink-0">
-                                    <img className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-4.png" width="300" height="200" alt="card-type-4 img" loading="lazy" />
+                                    <Image className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-4.png" width="300" height="200" alt="card-type-4 img" loading="lazy" />
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -138,9 +140,9 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards Card-type - 5 (Insight Card)</h3>
 
                         {/* <!-- Card 5 --> */}
-                        <a href="#" className="card card-type-5">
+                        <Link href="#" className="card card-type-5">
                             <div>
-                                <img className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-5.jpg" alt="card-type-5 img" width="100" height="100" loading="lazy" />
+                                <Image className="card-img" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/card-img-5.jpg" alt="card-type-5 img" width="100" height="100" loading="lazy" />
                             </div>
                             <div className="card-body">
                                 <div className="flex-1">
@@ -158,7 +160,7 @@ export default function Cards() {
                                     </div>
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -167,7 +169,7 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards Card-type - 6 (Datesets Card)</h3>
 
                         {/* <!-- Card 6 --> */}
-                        <a href="#" className="card card-type-6">
+                        <Link href="#" className="card card-type-6">
                             <div className="card-body">
                                 <div className="flex-1">
                                     <div>
@@ -190,7 +192,7 @@ export default function Cards() {
                                     </div>
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -199,7 +201,7 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards Card-type - 7 (Download Card download icon)</h3>
 
                         {/* <!-- Card 7 --> */}
-                        <a href="#" className="card card-type-7">
+                        <Link href="#" className="card card-type-7">
                             <div className="card-body">
                                 {/* <!-- text --> */}
                                 <div className="flex-1">
@@ -216,7 +218,7 @@ export default function Cards() {
                                     </svg>
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -225,7 +227,7 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards Card-type - 7 (Download Card with loading icon)</h3>
 
                         {/* <!-- Card 7 --> */}
-                        <a href="#" className="card card-type-7">
+                        <Link href="#" className="card card-type-7">
                             <div className="card-body">
                                 {/* <!-- text --> */}
                                 <div className="flex-1">
@@ -237,10 +239,10 @@ export default function Cards() {
 
                                 {/* <!-- download icon --> */}
                                 <div className="download-icon">
-                                    <img className="icon" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/download-loading-icon.png" alt="Download Icon" width="24" height="24" loading="lazy" />
+                                    <Image className="icon" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/download-loading-icon.png" alt="Download Icon" width="24" height="24" loading="lazy" />
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -252,7 +254,7 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards Card-type - 8 (Download Large Card)</h3>
 
                         {/* <!-- Card 8 --> */}
-                        <a href="#" className="card card-type-8">
+                        <Link href="#" className="card card-type-8">
                             <div className="card-body">
                                 {/* <!-- text --> */}
                                 <div className="flex-1">
@@ -270,7 +272,7 @@ export default function Cards() {
                                     </svg>
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -279,7 +281,7 @@ export default function Cards() {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">Component Cards Card-type - 8 (Download Large Card with loading icon)</h3>
 
                         {/* <!-- Card 8 --> */}
-                        <a href="#" className="card card-type-8">
+                        <Link href="#" className="card card-type-8">
                             <div className="card-body">
                                 {/* <!-- text --> */}
                                 <div className="flex-1">
@@ -292,10 +294,10 @@ export default function Cards() {
 
                                 {/* <!-- download icon --> */}
                                 <div className="download-icon">
-                                    <img className="icon" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/download-loading-icon.png" alt="Download Icon" width="24" height="24" loading="lazy" />
+                                    <Image className="icon" src="<?php echo get_template_directory_uri(); ?>/assets/images/card-imgs/download-loading-icon.png" alt="Download Icon" width="24" height="24" loading="lazy" />
                                 </div>
                             </div>
-                        </a>
+                        </Link>
 
                     </div>
 

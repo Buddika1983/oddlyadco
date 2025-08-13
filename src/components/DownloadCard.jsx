@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import Link from "next/link";
 
 const ComponentDownloadCards = () => {
     useEffect(() => {
@@ -107,7 +108,7 @@ const ComponentDownloadCards = () => {
                 </h3>
                 <div className="grid grid-cols-2 gap-4 pt-20 pb-6">
                     <div>
-                        <a href="#" className="card card-type-7">
+                        <Link href="#" className="card card-type-7">
                             <div className="card-body">
                                 <div className="flex-1">
                                     <div>
@@ -121,7 +122,7 @@ const ComponentDownloadCards = () => {
                                     </svg>
                                 </div>
                             </div>
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
@@ -131,7 +132,7 @@ const ComponentDownloadCards = () => {
                         <h3 className="text-white text-xl text-center border-b mb-6 pb-3 border-white">
                             Component Cards Card-type - 8
                         </h3>
-                        <a href="#" className="card card-type-8">
+                        <Link href="#" className="card card-type-8">
                             <div className="card-body">
                                 <div className="flex-1">
                                     <div>
@@ -146,7 +147,7 @@ const ComponentDownloadCards = () => {
                                     </svg>
                                 </div>
                             </div>
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>

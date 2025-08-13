@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 export default function BadgeChip() {
     const badgeColors = [
@@ -40,9 +41,9 @@ export default function BadgeChip() {
                 Chip Pill
             </h1>
             <div className="flex flex-wrap justify-center gap-4">
-                <a href="#" className="chip chip-pill chip-pressed">
+                <Link href="#" className="chip chip-pill chip-pressed">
                     Chip pill
-                </a>
+                </Link>
             </div>
 
             {/* Chip Box */}
@@ -50,9 +51,9 @@ export default function BadgeChip() {
                 Chip Box
             </h1>
             <div className="flex flex-wrap justify-center gap-4">
-                <a href="#" className="chip chip-box chip-pressed">
+                <Link href="#" className="chip chip-box chip-pressed">
                     Chip box
-                </a>
+                </Link>
             </div>
         </div>
     );

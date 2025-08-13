@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 export default function HeroBlocks() {
     return (
@@ -36,12 +37,12 @@ export default function HeroBlocks() {
                                 <ol role="list" className="breadcrumb">
                                     <li>
                                         <div className="breadcrumb-item">
-                                            <a href="#">
+                                            <Link href="#">
                                                 <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
                                                     <path fill-rule="evenodd" d="M9.293 2.293a1 1 0 0 1 1.414 0l7 7A1 1 0 0 1 17 11h-1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6H3a1 1 0 0 1-.707-1.707l7-7Z" clip-rule="evenodd" />
                                                 </svg>
                                                 <span className="sr-only">Home</span>
-                                            </a>
+                                            </Link>
                                         </div>
                                     </li>
                                     <li>
@@ -49,7 +50,7 @@ export default function HeroBlocks() {
                                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                                 <path d="M7.425 16.6L12.8583 11.1667C13.5 10.525 13.5 9.475 12.8583 8.83333L7.425 3.4" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
                                             </svg>
-                                            <a href="#" className="breadcrumb-current" aria-current="page">Datasets</a>
+                                            <Link href="#" className="breadcrumb-current" aria-current="page">Datasets</Link>
                                         </div>
                                     </li>
                                 </ol>
@@ -79,12 +80,12 @@ export default function HeroBlocks() {
                                 <ol role="list" className="breadcrumb">
                                     <li>
                                         <div className="breadcrumb-item">
-                                            <a href="#">
+                                            <Link href="#">
                                                 <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
                                                     <path fill-rule="evenodd" d="M9.293 2.293a1 1 0 0 1 1.414 0l7 7A1 1 0 0 1 17 11h-1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6H3a1 1 0 0 1-.707-1.707l7-7Z" clip-rule="evenodd" />
                                                 </svg>
                                                 <span className="sr-only">Home</span>
-                                            </a>
+                                            </Link>
                                         </div>
                                     </li>
                                     <li>
@@ -92,7 +93,7 @@ export default function HeroBlocks() {
                                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                                 <path d="M7.425 16.6L12.8583 11.1667C13.5 10.525 13.5 9.475 12.8583 8.83333L7.425 3.4" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
                                             </svg>
-                                            <a href="#" className="breadcrumb-current" aria-current="page">Datasets</a>
+                                            <Link href="#" className="breadcrumb-current" aria-current="page">Datasets</Link>
                                         </div>
                                     </li>
                                 </ol>
@@ -119,12 +120,12 @@ export default function HeroBlocks() {
                                     <ol role="list" className="breadcrumb">
                                         <li>
                                             <div className="breadcrumb-item">
-                                                <a href="#">
+                                                <Link href="#">
                                                     <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
                                                         <path fill-rule="evenodd" d="M9.293 2.293a1 1 0 0 1 1.414 0l7 7A1 1 0 0 1 17 11h-1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6H3a1 1 0 0 1-.707-1.707l7-7Z" clip-rule="evenodd" />
                                                     </svg>
                                                     <span className="sr-only">Home</span>
-                                                </a>
+                                                </Link>
                                             </div>
                                         </li>
                                         <li>
@@ -132,7 +133,7 @@ export default function HeroBlocks() {
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                                     <path d="M7.425 16.6L12.8583 11.1667C13.5 10.525 13.5 9.475 12.8583 8.83333L7.425 3.4" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
                                                 </svg>
-                                                <a href="#" className="breadcrumb-current" aria-current="page">Datasets</a>
+                                                <Link href="#" className="breadcrumb-current" aria-current="page">Datasets</Link>
                                             </div>
                                         </li>
                                     </ol>

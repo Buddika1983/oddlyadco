@@ -5,7 +5,6 @@ import CsvTable from "@/src/components/CsvTable";
 import { useRouter, usePathname } from "next/navigation";
 
 const tabs = [
-  { label: "All Dashboards", slug: "dashboards" },
   { label: "Macro Economy", slug: "macro-economy" },
   { label: "Government Fiscal Operations", slug: "government-fiscal-operations" },
   { label: "Transparency in government institutions", slug: "transparency-in-government-institutions" },
@@ -86,6 +85,7 @@ export default function DashboardInnerPage() {
   const [currentCsvUrl, setCurrentCsvUrl] = useState(null);
   const [currentPostTitle, setCurrentPostTitle] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
+  const [tableResetKey, setTableResetKey] = useState(0); // ✅ Added
 
   useEffect(() => {
     async function load() {
@@ -121,6 +121,9 @@ export default function DashboardInnerPage() {
     if (matchedPost) {
       setCurrentCsvUrl(matchedPost.csvUrl);
       setCurrentPostTitle(matchedPost.title);
+
+      // ✅ Force CsvTable to re-mount when year changes
+      setTableResetKey((prev) => prev + 1);
     } else {
       setCurrentCsvUrl(null);
       setCurrentPostTitle("");
@@ -207,7 +210,10 @@ export default function DashboardInnerPage() {
                 <h3 className="text-lg font-medium mb-4">
                   Dataset: {currentPostTitle}
                 </h3>
-                <CsvTable csvUrl={currentCsvUrl} />
+                <CsvTable
+                  key={`${tableResetKey}-${currentCsvUrl}`} // ✅ Ensures table re-renders
+                  csvUrl={currentCsvUrl}
+                />
               </>
             ) : (
               <p className="text-gray-500 mt-10">

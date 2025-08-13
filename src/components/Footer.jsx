@@ -55,8 +55,8 @@ export default function Footer() {
     !url
       ? false
       : url.startsWith("#") ||
-        url.startsWith("mailto:") ||
-        url.startsWith("tel:");
+      url.startsWith("mailto:") ||
+      url.startsWith("tel:");
 
   const isInternalLink = (url) => {
     if (!url) return false;

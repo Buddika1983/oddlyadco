@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect } from "react";
+import Link from "next/link";
 
 export default function InputFields() {
     useEffect(() => {
@@ -169,7 +170,7 @@ export default function InputFields() {
                             {["Team 1", "Team 2", "Link 1", "Link 2", "link 3", "link 4"].map(
                                 (item, idx) => (
                                     <li key={idx}>
-                                        <a href="#" className="sidebar-item group">
+                                        <Link href="#" className="sidebar-item group">
                                             <svg
                                                 className="sidebar-item-icon"
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -208,7 +209,7 @@ export default function InputFields() {
                                                     />
                                                 </svg>
                                             </span>
-                                        </a>
+                                        </Link>
                                     </li>
                                 )
                             )}
@@ -231,15 +232,15 @@ export default function InputFields() {
                                 className="flex space-x-2 w-fit px-0.5 py-1"
                                 aria-label="Tabs"
                             >
-                                <a
+                                <Link
                                     href="#"
                                     className="segmented-item"
                                     data-tab="search"
                                     data-group="1"
                                 >
                                     Search
-                                </a>
-                                <a
+                                </Link>
+                                <Link
                                     href="#"
                                     className="segmented-item segmented-item-active"
                                     data-tab="ai"
@@ -247,7 +248,7 @@ export default function InputFields() {
                                     aria-current="page"
                                 >
                                     AI Mode
-                                </a>
+                                </Link>
                             </nav>
                         </div>
                     </div>
@@ -263,7 +264,7 @@ export default function InputFields() {
                                 className="flex space-x-2 w-fit p-1 bg-neutral-800 rounded-full"
                                 aria-label="Tabs"
                             >
-                                <a
+                                <Link
                                     href="#"
                                     className="segmented-item segmented-item-active text-white"
                                     data-tab="ai"
@@ -271,15 +272,15 @@ export default function InputFields() {
                                     aria-current="page"
                                 >
                                     AI Mode
-                                </a>
-                                <a
+                                </Link>
+                                <Link
                                     href="#"
                                     className="segmented-item text-white"
                                     data-tab="search"
                                     data-group="2"
                                 >
                                     Search
-                                </a>
+                                </Link>
                             </nav>
                         </div>
                     </div>

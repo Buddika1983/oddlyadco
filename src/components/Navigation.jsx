@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function Navigation() {
     useEffect(() => {
@@ -39,19 +41,19 @@ export default function Navigation() {
                     <div className="max-w-full mx-auto px-6 lg:px-8 flex items-center justify-between py-3 lg:py-3">
 
                         {/* <!-- Logo --> */}
-                        <a href="#" className="brand-logo">
+                        <Link href="#" className="brand-logo">
                             <div className="flex space-x-3 text-white text-xs lg:text-sm font-normal font-family-inter items-center divide-x divide-[rgba(255, 255, 255, 0.90)]">
                                 <span className="pr-3">Metrics</span>
                                 <span>
-                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/logos/brand-logo.png" alt="brand-logo" height="44" width="107" />
+                                    <Image src="<?php echo get_template_directory_uri(); ?>/assets/images/logos/brand-logo.png" alt="brand-logo" height="44" width="107" />
                                 </span>
                             </div>
-                        </a>
+                        </Link>
 
                         <div className="flex items-center gap-10">
                             {/* <!-- Navigation --> */}
                             <nav className="nav hidden lg:flex items-center space-x-2">
-                                <a href="#" className="nav-link">About</a>
+                                <Link href="#" className="nav-link">About</Link>
 
                                 {/* <!-- Clickable Dropdown --> */}
                                 <div className="relative">
@@ -69,7 +71,7 @@ export default function Navigation() {
                                                     <ul role="list">
                                                         <li>
                                                             {/* <!-- Current: "bg-gray-50 text-indigo-600", Default: "text-gray-700 hover:text-indigo-600 hover:bg-gray-50" --> */}
-                                                            <a href="#" className="sidebar-item group">
+                                                            <Link href="#" className="sidebar-item group">
                                                                 <svg className="sidebar-item-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                                     <path d="M12.37 2.15003L21.37 5.75C21.72 5.89 22 6.31 22 6.68V10C22 10.55 21.55 11 21 11H3C2.45 11 2 10.55 2 10V6.68C2 6.31 2.28 5.89 2.63 5.75L11.63 2.15003C11.83 2.07003 12.17 2.07003 12.37 2.15003Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                                     <path d="M22 22H2V19C2 18.45 2.45 18 3 18H21C21.55 18 22 18.45 22 19V22Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
@@ -82,10 +84,10 @@ export default function Navigation() {
                                                                     <path d="M12 8.5C12.8284 8.5 13.5 7.82843 13.5 7C13.5 6.17157 12.8284 5.5 12 5.5C11.1716 5.5 10.5 6.17157 10.5 7C10.5 7.82843 11.1716 8.5 12 8.5Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                                 </svg>
                                                                 Government Fiscal Operations
-                                                            </a>
+                                                            </Link>
                                                         </li>
                                                         <li>
-                                                            <a href="#" className="sidebar-item grou">
+                                                            <Link href="#" className="sidebar-item grou">
                                                                 <svg className="sidebar-item-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                                     <path d="M17.54 8.31001C18.8986 8.31001 20 7.20863 20 5.85001C20 4.49139 18.8986 3.39001 17.54 3.39001C16.1814 3.39001 15.08 4.49139 15.08 5.85001C15.08 7.20863 16.1814 8.31001 17.54 8.31001Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                                     <path d="M6.46001 8.31001C7.81863 8.31001 8.92 7.20863 8.92 5.85001C8.92 4.49139 7.81863 3.39001 6.46001 3.39001C5.10139 3.39001 4 4.49139 4 5.85001C4 7.20863 5.10139 8.31001 6.46001 8.31001Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
@@ -93,19 +95,19 @@ export default function Navigation() {
                                                                     <path d="M6.46001 20.61C7.81863 20.61 8.92 19.5086 8.92 18.15C8.92 16.7914 7.81863 15.69 6.46001 15.69C5.10139 15.69 4 16.7914 4 18.15C4 19.5086 5.10139 20.61 6.46001 20.61Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                                 </svg>
                                                                 The Macro Economy of Sri Lanka
-                                                            </a>
+                                                            </Link>
                                                         </li>
                                                         <li>
-                                                            <a href="#" className="sidebar-item grou">
+                                                            <Link href="#" className="sidebar-item grou">
                                                                 <svg className="sidebar-item-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                                     <path d="M8.15998 22C3.97998 22 3.13998 19.47 4.49998 16.39L8.74998 6.74H8.44998C7.79998 6.74 7.19998 6.48 6.76998 6.05C6.32998 5.62 6.06998 5.02 6.06998 4.37C6.06998 3.07 7.12998 2 8.43998 2H15.55C16.21 2 16.8 2.27 17.23 2.7C17.79 3.26 18.07 4.08 17.86 4.95C17.59 6.03 16.55 6.74 15.44 6.74H15.28L19.5 16.4C20.85 19.48 19.97 22 15.83 22H8.15998Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                                                     <path d="M5.94 13.12C5.94 13.12 9 13 12 14C15 15 17.83 13.11 17.83 13.11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                                                 </svg>
                                                                 Transparency in government institutions
-                                                            </a>
+                                                            </Link>
                                                         </li>
                                                         <li>
-                                                            <a href="#" className="sidebar-item grou">
+                                                            <Link href="#" className="sidebar-item grou">
                                                                 <svg className="sidebar-item-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                                     <path d="M13 22H5C3 22 2 21 2 19V11C2 9 3 8 5 8H10V19C10 21 11 22 13 22Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                                     <path d="M10.11 4C10.03 4.3 10 4.63 10 5V8H5V6C5 4.9 5.9 4 7 4H10.11Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
@@ -116,7 +118,7 @@ export default function Navigation() {
                                                                     <path d="M10 19V5C10 3 11 2 13 2H19C21 2 22 3 22 5V19C22 21 21 22 19 22H13C11 22 10 21 10 19Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                                 </svg>
                                                                 The Finances of SOE
-                                                            </a>
+                                                            </Link>
                                                         </li>
                                                     </ul>
                                                 </nav>
@@ -142,8 +144,8 @@ export default function Navigation() {
                                     </div>
                                 </div>
 
-                                <a href="#" className="nav-link">Insights</a>
-                                <a href="#" className="nav-link">Datasets</a>
+                                <Link href="#" className="nav-link">Insights</Link>
+                                <Link href="#" className="nav-link">Datasets</Link>
                             </nav>
 
                             {/* <!-- Search Icon (Desktop) --> */}
@@ -207,7 +209,7 @@ export default function Navigation() {
 
                     {/* <!-- Mobile Menu (optional, hidden initially) --> */}
                     <div id="mobile-menu" className="hidden mobile-menu lg:hidden absolute inset-0 top-16 h-screen w-full bg-[#270015] border-t border-gray-300 z-50 flex flex-col gap-4 px-6 py-6">
-                        <a href="#" className="nav-link">About</a>
+                        <Link href="#" className="nav-link">About</Link>
 
                         {/* <!-- Clickable Dropdown --> */}
                         <div className="relative">
@@ -225,7 +227,7 @@ export default function Navigation() {
                                             <ul role="list">
                                                 <li>
                                                     {/* <!-- Current: "bg-gray-50 text-indigo-600", Default: "text-gray-700 hover:text-indigo-600 hover:bg-gray-50" --> */}
-                                                    <a href="#" className="sidebar-item group">
+                                                    <Link href="#" className="sidebar-item group">
                                                         <svg className="sidebar-item-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                             <path d="M12.37 2.15003L21.37 5.75C21.72 5.89 22 6.31 22 6.68V10C22 10.55 21.55 11 21 11H3C2.45 11 2 10.55 2 10V6.68C2 6.31 2.28 5.89 2.63 5.75L11.63 2.15003C11.83 2.07003 12.17 2.07003 12.37 2.15003Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                             <path d="M22 22H2V19C2 18.45 2.45 18 3 18H21C21.55 18 22 18.45 22 19V22Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
@@ -238,10 +240,10 @@ export default function Navigation() {
                                                             <path d="M12 8.5C12.8284 8.5 13.5 7.82843 13.5 7C13.5 6.17157 12.8284 5.5 12 5.5C11.1716 5.5 10.5 6.17157 10.5 7C10.5 7.82843 11.1716 8.5 12 8.5Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                         </svg>
                                                         Government Fiscal Operations
-                                                    </a>
+                                                    </Link>
                                                 </li>
                                                 <li>
-                                                    <a href="#" className="sidebar-item grou">
+                                                    <Link href="#" className="sidebar-item grou">
                                                         <svg className="sidebar-item-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                             <path d="M17.54 8.31001C18.8986 8.31001 20 7.20863 20 5.85001C20 4.49139 18.8986 3.39001 17.54 3.39001C16.1814 3.39001 15.08 4.49139 15.08 5.85001C15.08 7.20863 16.1814 8.31001 17.54 8.31001Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                             <path d="M6.46001 8.31001C7.81863 8.31001 8.92 7.20863 8.92 5.85001C8.92 4.49139 7.81863 3.39001 6.46001 3.39001C5.10139 3.39001 4 4.49139 4 5.85001C4 7.20863 5.10139 8.31001 6.46001 8.31001Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
@@ -249,19 +251,19 @@ export default function Navigation() {
                                                             <path d="M6.46001 20.61C7.81863 20.61 8.92 19.5086 8.92 18.15C8.92 16.7914 7.81863 15.69 6.46001 15.69C5.10139 15.69 4 16.7914 4 18.15C4 19.5086 5.10139 20.61 6.46001 20.61Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                         </svg>
                                                         The Macro Economy of Sri Lanka
-                                                    </a>
+                                                    </Link>
                                                 </li>
                                                 <li>
-                                                    <a href="#" className="sidebar-item grou">
+                                                    <Link href="#" className="sidebar-item grou">
                                                         <svg className="sidebar-item-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                             <path d="M8.15998 22C3.97998 22 3.13998 19.47 4.49998 16.39L8.74998 6.74H8.44998C7.79998 6.74 7.19998 6.48 6.76998 6.05C6.32998 5.62 6.06998 5.02 6.06998 4.37C6.06998 3.07 7.12998 2 8.43998 2H15.55C16.21 2 16.8 2.27 17.23 2.7C17.79 3.26 18.07 4.08 17.86 4.95C17.59 6.03 16.55 6.74 15.44 6.74H15.28L19.5 16.4C20.85 19.48 19.97 22 15.83 22H8.15998Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                                             <path d="M5.94 13.12C5.94 13.12 9 13 12 14C15 15 17.83 13.11 17.83 13.11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                                         </svg>
                                                         Transparency in government institutions
-                                                    </a>
+                                                    </Link>
                                                 </li>
                                                 <li>
-                                                    <a href="#" className="sidebar-item grou">
+                                                    <Link href="#" className="sidebar-item grou">
                                                         <svg className="sidebar-item-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                             <path d="M13 22H5C3 22 2 21 2 19V11C2 9 3 8 5 8H10V19C10 21 11 22 13 22Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                             <path d="M10.11 4C10.03 4.3 10 4.63 10 5V8H5V6C5 4.9 5.9 4 7 4H10.11Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
@@ -272,7 +274,7 @@ export default function Navigation() {
                                                             <path d="M10 19V5C10 3 11 2 13 2H19C21 2 22 3 22 5V19C22 21 21 22 19 22H13C11 22 10 21 10 19Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                                                         </svg>
                                                         The Finances of SOE
-                                                    </a>
+                                                    </Link>
                                                 </li>
                                             </ul>
                                         </nav>
@@ -298,8 +300,8 @@ export default function Navigation() {
                             </div>
                         </div>
 
-                        <a href="#" className="nav-link">Insights</a>
-                        <a href="#" className="nav-link">Datasets</a>
+                        <Link href="#" className="nav-link">Insights</Link>
+                        <Link href="#" className="nav-link">Datasets</Link>
                     </div>
                 </header>
             </div>
@@ -311,9 +313,9 @@ export default function Navigation() {
                     <div className="secondary-nav-wrapper">
                         <div className="secondary-nav-flyout">
                             <div className="secondary-nav-flyout-content">
-                                <a href="#" className="secondary-nav-item">Government Fiscal Operations</a>
-                                <a href="#" className="secondary-nav-item">Government Fiscal Operations</a>
-                                <a href="#" className="secondary-nav-item">Government Fiscal Operations</a>
+                                <Link href="#" className="secondary-nav-item">Government Fiscal Operations</Link>
+                                <Link href="#" className="secondary-nav-item">Government Fiscal Operations</Link>
+                                <Link href="#" className="secondary-nav-item">Government Fiscal Operations</Link>
                             </div>
                         </div>
                     </div>

@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect } from "react";
+import Link from "next/link";
 
 export default function Buttons() {
     useEffect(() => {
@@ -141,12 +142,12 @@ export default function Buttons() {
                             className="hidden default-dropdown-menu "
                             role="menu" aria-orientation="vertical" aria-labelledby="default-dropdown-btn" tabindex="-1">
                             <div className="py-1" role="none">
-                                <a href="#" className="default-dropdown-item" role="menuitem"
-                                    tabindex="-1" id="menu-item-0">Account settings</a>
-                                <a href="#" className="default-dropdown-item" role="menuitem"
-                                    tabindex="-1" id="menu-item-1">Support</a>
-                                <a href="#" className="default-dropdown-item" role="menuitem"
-                                    tabindex="-1" id="menu-item-2">License</a>
+                                <Link href="#" className="default-dropdown-item" role="menuitem"
+                                    tabindex="-1" id="menu-item-0">Account settings</Link>
+                                <Link href="#" className="default-dropdown-item" role="menuitem"
+                                    tabindex="-1" id="menu-item-1">Support</Link>
+                                <Link href="#" className="default-dropdown-item" role="menuitem"
+                                    tabindex="-1" id="menu-item-2">License</Link>
                                 <form method="POST" action="#" role="none">
                                     <button type="submit"
                                         className="text-left w-full default-dropdown-item"

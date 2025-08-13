@@ -1,4 +1,6 @@
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 // Fetch content from dashboard page
 async function getDashboardContent() {
@@ -109,7 +111,7 @@ export default async function Page() {
                     </p>
                     {card.dashboardCardLink && (
                       <div className="mt-5">
-                        <a
+                        <Link
                           href={card.dashboardCardLink}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -129,7 +131,7 @@ export default async function Page() {
                               fill="currentColor"
                             />
                           </svg>
-                        </a>
+                        </Link>
                       </div>
                     )}
                   </div>
@@ -137,7 +139,7 @@ export default async function Page() {
                   {/* Right: Image */}
                   <div>
                     {card.dashboardImage?.node?.sourceUrl && (
-                      <img
+                      <Image
                         src={card.dashboardImage.node.sourceUrl}
                         alt={card.dashboardCardTitle || "Dashboard Image"}
                         className="w-full h-full object-cover"

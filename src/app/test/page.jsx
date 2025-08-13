@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 async function getTestPage() {
   const res = await fetch("https://bpheadlessb418.wpenginepowered.com/graphql", {
@@ -76,7 +77,7 @@ export default async function Page() {
 
         {/* ACF Image */}
         {imageUrl && (
-          <img
+          <Image
             src={imageUrl}
             alt={imageAlt}
             className="mx-auto max-w-full h-auto rounded-xl shadow-lg"
@@ -105,7 +106,7 @@ export default async function Page() {
                 >
                   <h2 className="text-2xl font-semibold mb-4">{item.title}</h2>
                   {repeaterImage && (
-                    <img
+                    <Image
                       src={repeaterImage}
                       alt={repeaterAlt}
                       className="mx-auto max-w-full h-auto rounded-lg shadow"

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 async function getProjectBySlug(slug) {
   const res = await fetch(
@@ -57,7 +58,7 @@ export default async function ProjectSingle({ params }) {
       <h1 className="text-4xl font-bold mb-4">{title}</h1>
 
       {featuredImage?.node?.sourceUrl && (
-        <img
+        <Image
           src={featuredImage.node.sourceUrl}
           alt={featuredImage.node.altText || title}
           className="rounded-lg shadow-lg max-w-full mb-6"

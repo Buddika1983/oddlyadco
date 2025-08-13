@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import SearchInput from "../../components/SearchInput";
+import Image from "next/image";
 
 async function fetchCategories() {
   const res = await fetch(
@@ -90,12 +91,10 @@ export default function InsightsPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 4;
 
-  // ✅ Helper to update category+page in URL
   function updateUrl(category, page) {
     history.pushState(null, "", `/insights/${category}&page=${page}`);
   }
 
-  // ✅ Helper to read category+page from URL
   function getUrlParams() {
     const hash = window.location.hash.replace("#", "");
     const params = new URLSearchParams(hash);
@@ -139,18 +138,21 @@ export default function InsightsPage() {
       fetchInsightsByCategory(slug).then((data) => {
         setInsights(data);
         setCurrentPage(1);
-        updateUrl(slug, 1); // ✅ Keep page in URL
+        updateUrl(slug, 1);
         setLoading(false);
       });
     }
   };
 
-  // Pagination logic
   const totalPages = Math.ceil(insights.length / itemsPerPage);
   const paginatedInsights = insights.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
+
+  // For "Showing X to Y of Z results"
+  const startIndex = (currentPage - 1) * itemsPerPage + 1;
+  const endIndex = Math.min(currentPage * itemsPerPage, insights.length);
 
   return (
     <main className="bg-gray-100 min-h-screen py-12">
@@ -172,7 +174,6 @@ export default function InsightsPage() {
       </div>
 
       <div className="max-w-7xl mx-auto py-12">
-        {/* Search Bar */}
         <SearchInput />
 
         {/* Category Buttons */}
@@ -202,7 +203,6 @@ export default function InsightsPage() {
             ))}
         </div>
 
-        {/* Insights Grid */}
         {loading ? (
           <p className="text-center text-gray-500">Loading insights...</p>
         ) : paginatedInsights.length === 0 ? (
@@ -215,10 +215,12 @@ export default function InsightsPage() {
               {paginatedInsights.map((item, i) => (
                 <Link key={i} href={`/insights/${item.slug}`}>
                   <div className="bg-white p-5 rounded-lg shadow cursor-pointer hover:shadow-md transition">
-                    <img
+                    <Image
                       src={item.featuredImage?.node?.sourceUrl}
                       alt={item.title}
                       className="w-full h-48 object-cover rounded"
+                      width={410}
+                      height={410}
                     />
                     <h3 className="mt-4 text-xl font-semibold">{item.title}</h3>
                   </div>
@@ -226,57 +228,67 @@ export default function InsightsPage() {
               ))}
             </div>
 
-            {/* Pagination Controls */}
-            <div className="flex justify-center mt-10 space-x-2">
-              <button
-                onClick={() => {
-                  if (currentPage > 1) {
-                    const newPage = currentPage - 1;
-                    setCurrentPage(newPage);
-                    updateUrl(activeCategory, newPage); // ✅ keep category
-                  }
-                }}
-                disabled={currentPage === 1}
-                className={`px-4 py-2 border rounded ${currentPage === 1
-                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                  : "bg-white text-black"
-                  }`}
-              >
-                Prev
-              </button>
+            {/* Pagination & Info */}
+            <div className="flex justify-between items-center mt-10">
+              {/* Left: Showing X to Y of Z */}
+              <p className="text-gray-600 text-sm">
+                Showing {startIndex} to {endIndex} of {insights.length} results
+              </p>
 
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+              {/* Right: Pagination Controls */}
+              <div className="flex space-x-2">
                 <button
-                  key={num}
                   onClick={() => {
-                    setCurrentPage(num);
-                    updateUrl(activeCategory, num); // ✅ keep category
+                    if (currentPage > 1) {
+                      const newPage = currentPage - 1;
+                      setCurrentPage(newPage);
+                      updateUrl(activeCategory, newPage);
+                    }
                   }}
-                  className={`px-4 py-2 border rounded ${currentPage === num
-                    ? "bg-black text-white"
+                  disabled={currentPage === 1}
+                  className={`px-4 py-2 border rounded ${currentPage === 1
+                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
                     : "bg-white text-black"
                     }`}
                 >
-                  {num}
+                  Prev
                 </button>
-              ))}
 
-              <button
-                onClick={() => {
-                  if (currentPage < totalPages) {
-                    const newPage = currentPage + 1;
-                    setCurrentPage(newPage);
-                    updateUrl(activeCategory, newPage); // ✅ keep category
-                  }
-                }}
-                disabled={currentPage === totalPages}
-                className={`px-4 py-2 border rounded ${currentPage === totalPages
-                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                  : "bg-white text-black"
-                  }`}
-              >
-                Next
-              </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (num) => (
+                    <button
+                      key={num}
+                      onClick={() => {
+                        setCurrentPage(num);
+                        updateUrl(activeCategory, num);
+                      }}
+                      className={`px-4 py-2 border rounded ${currentPage === num
+                        ? "bg-black text-white"
+                        : "bg-white text-black"
+                        }`}
+                    >
+                      {num}
+                    </button>
+                  )
+                )}
+
+                <button
+                  onClick={() => {
+                    if (currentPage < totalPages) {
+                      const newPage = currentPage + 1;
+                      setCurrentPage(newPage);
+                      updateUrl(activeCategory, newPage);
+                    }
+                  }}
+                  disabled={currentPage === totalPages}
+                  className={`px-4 py-2 border rounded ${currentPage === totalPages
+                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                    : "bg-white text-black"
+                    }`}
+                >
+                  Next
+                </button>
+              </div>
             </div>
           </>
         )}

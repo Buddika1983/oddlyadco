@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 
 async function getAboutPageData() {
   const res = await fetch(
@@ -76,7 +77,7 @@ export default function PageWrapper() {
       {/* Banner Section */}
       <div className="about-hero">
         {imageUrl ? (
-          <img
+          <Image
             src={imageUrl}
             alt={imageAlt}
             width={1628}

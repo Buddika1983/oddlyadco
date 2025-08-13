@@ -6,7 +6,6 @@ import { useRouter, usePathname } from "next/navigation";
 
 // Tabs with both labels and slugs
 const tabs = [
-  { label: "All Dashboards", slug: "dashboards" },
   { label: "Macro Economy", slug: "macro-economy" },
   { label: "Government Fiscal Operations", slug: "government-fiscal-operations" },
   { label: "Transparency in government institutions", slug: "transparency-in-government-institutions" },
